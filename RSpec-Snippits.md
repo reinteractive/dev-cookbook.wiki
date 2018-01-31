@@ -4,7 +4,7 @@ Waiting for the system to send an email that you need to confirm is valid while 
 
 ```
 def wait_for_email(&block)
-  initial_count = ActionMailer::Base.count
+  initial_count = ActionMailer::Base.deliveries.count
   yield
   Timeout.timeout(Capybara.default_max_wait_time) do
     loop do
@@ -23,7 +23,7 @@ it "sends an email with an invite link" do
   email = wait_for_email do
     click_button('Sign Up')
   end
-  expect(email).to have_text('Welcome to our SaaS!')
+  expect(email.body.to_s).to have_text('Welcome to our SaaS!')
 end
 ```
 

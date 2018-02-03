@@ -15,8 +15,7 @@ When viewing the DOM elements via DevTools in the browser, only the nested field
 * The problem may be intermittent, i.e. when switching be admin and user roles where permissions control which fields the user may access.
 
 **Suggested Solution**
-* Reconsider the layout of the view.
-* Does the nested form really need to exist within the parent form?
+Reconsider the layout of the view. Does the nested form really need to exist within the parent form?
 In this case the nested field logic was already extracted into a partial and based on the user's permissions either the partial or the form could be displayed.
 
 ```

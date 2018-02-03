@@ -20,10 +20,10 @@ When viewing the DOM elements via DevTools in the browser, only the nested field
 In this case the nested field logic was already extracted into a partial and based on the user's permissions either the partial or the form could be displayed.
 
 ```
-# parent form for saving user data
+<!-- parent form for saving user data -->
 <%= form_for(@user, url: user_admin_path(@user), method: :put, html: { multipart: true, class: nil }) do |f| %>
 
-  # nested form for saving
+  <!-- nested form for saving -->
   <%= form_tag(user_mentor_relationships_path(@user), method: :post) do %>
     <div class="form-group">
       <%= select_tag :user_mentors, [],
